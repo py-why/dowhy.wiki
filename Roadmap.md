@@ -1,3 +1,11 @@
+Roadmap of the future updates to DoWhy, including API changes and new methods. 
+
+Feel free to add your feedback on this Wiki page. We will be implementing the API in the next few months.
+
+If you would like to contribute to any of these features, use the corresponding project page and mark yourself, or start an issue if that's easier.
+
+If you would like to suggest any new features or changes, please raise an issue. 
+
 # API changes 
 
 ## Current API
