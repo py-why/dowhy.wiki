@@ -9,8 +9,11 @@ model=CausalModel(
         outcome, # Name of outcome column
         graph # Causal graph specified in gml
         )
+
 identified_estimand = model.identify_effect(..)
+
 estimate = model.estimate_effect(identified_estimand, ..)
+
 model.refute(identified_estimand, estimate, ..)
 `
 Limitations of current API:
@@ -26,6 +29,12 @@ Limitations of current API:
 * `graph` also (optionally) allows to specify confidence in each edge to convey uncertainty about causal relationships.
 
 `identify_effect`
-* Edge confidence is used to suggest a "recommended" identification strategy in addition to checking all strategies. 
-* 
+* Edge confidence is used to return a "recommended" identification strategy in addition to checking all strategies. 
+
+`estimate_effect`
+* Add an optional parameter `target_units` to specify the data subset on which treatment effect needs to be estimated. This will be string parameters for convenience functions such as ATT (Average treatment effect on the treated). In addition, a user may specify any subset of rows using the row numbers or a Pandas filter condition, corresponding to the Conditional Average Treatment Effect (CATE). A user may also specify a single row for this parameter, which would correspond to the Individual Treatment Effect (ITE).
+* Add another optional parameter `heterogeneous_effect_vars` that specifies the columns across which to calculate the CATE. This can be a list of column names. 
+* Simplify usage by recommending and using a default method based on the data available and the confidence from the identification step. Within the same identification strategy, decide between different methods based on suitability of methods to discrete or continuous variables and the bias-variance tradeoff.
+
+`target_units` and `heterogeneous_effect_vars` can be used together. `target_units` restricts the analysis to the rows specified while `heterogeneous_effect_vars` can be used by a CATE algorithm to fit a model providing different effects for different units. As an example, `target_units` is useful for specifying ATT, and then `heterogeneous_effect_vars` can be further used to estimate heterogeneous effects among the treated units. 
 
