@@ -53,14 +53,14 @@ A new API call that predicts the outcome based on the treatment and confounders,
 
 # New functionality
 
-## Identification methods (see Project https://github.com/microsoft/dowhy/projects/2)
+## Identification methods (see [Project](https://github.com/microsoft/dowhy/projects/2))
 * ID* algorithm for identification 
 
-## Estimation methods (see Project https://github.com/microsoft/dowhy/projects/3)
+## Estimation methods (see [Project](https://github.com/microsoft/dowhy/projects/3))
 * Implement double-ml method
 * Integration with econml for CATE
 
-## Refutation methods (see Project https://github.com/microsoft/dowhy/projects/1)
+## Refutation methods (see [Project](https://github.com/microsoft/dowhy/projects/1))
 * Synth-validation
 * Prognostic scores as a balance check
 * Bayesian model criticism
