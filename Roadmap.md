@@ -11,11 +11,11 @@ If you would like to suggest any new features or changes, please raise an issue.
 ## Current API
 Say `model` is a CausalModel object. Then, the API contains four steps:
 
-`model=CausalModel(`
-        `data, # Pandas Dataframe`
-        `treatment, # Name of treatment column`
-        `outcome, # Name of outcome column`
-        `graph # Causal graph specified in gml`
+`model=CausalModel(`  
+        `data, # Pandas Dataframe`   
+        `treatment, # Name of treatment column`  
+        `outcome, # Name of outcome column`  
+        `graph # Causal graph specified in gml`  
         `)`
 
 `identified_estimand = model.identify_effect(..)`
