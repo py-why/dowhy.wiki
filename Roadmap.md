@@ -43,7 +43,7 @@ Limitations of current API:
 
 `estimate_effect`
 
-* Add an optional parameter `target_units` to specify the data subset on which treatment effect needs to be estimated. This will be string parameters for convenience functions such as ATT (Average treatment effect on the treated). In addition, a user may specify any subset of rows using the row numbers or a Pandas filter condition, corresponding to the Conditional Average Treatment Effect (CATE). A user may also specify a single row for this parameter, which would correspond to the Individual Treatment Effect (ITE).
+* Add an optional parameter `target_units` to specify the data subset on which treatment effect needs to be estimated. This will be string parameters for convenience functions such as ATT (Average treatment effect on the treated). In addition, a user may specify any subset of rows using the row numbers or a Pandas dataframe, corresponding to the Conditional Average Treatment Effect (CATE). A user may also specify a single row for this parameter, which would correspond to the Individual Treatment Effect (ITE).
 * Add another optional parameter `heterogeneous_effect_vars` that specifies the columns across which to calculate the CATE. This can be a list of column names. 
 * Simplify usage by recommending and using a default method based on the data available and the confidence from the identification step. Within the same identification strategy, decide between different methods based on suitability of methods to discrete or continuous variables and the bias-variance tradeoff.
 * For all methods, return bootstrapped confidence intervals with clear explanation of what they mean.
@@ -55,9 +55,12 @@ Limitations of current API:
 * Similar to `estimate_effect`, add an optional `target_units` parameter. By default, it is set to the same value from `estimate_effect` call.
 * Rather than just subjective plots or yes/no, each method for `refute_estimate` returns a confidence interval on the estimate, based on the specific refutation.
 
-`predict_outcome`
+`predict_outcome(input_dataframe)`
 
 A new API call that predicts the outcome based on the treatment and confounders, ideally the Markov Blanket of the outcome. This is called directly after `CausalModel` and can also be refuted (the ideal is that accuracy of the prediction does not change with small changes to underlying distribution or some error in specifying the true causal graph).
+
+`recommend_policy(input_dataframe)`
+Another new API call that provides the best treatment for any new input such that the desired outcome is achieved. 
 
 # New functionality
 
