@@ -6,6 +6,14 @@ If you would like to contribute to any of these features, use the corresponding 
 
 If you would like to suggest any new features or changes, please raise an issue. 
 
+# Major directions
+
+The API changes and functionality additions below are largely focused towards the goals of:
+1. Enabling better identification
+2. Enabling heterogeneous treatment effect estimation
+3. Supporting refutation and validation methods for these scenarios
+
+
 # API changes 
 
 ## Current API
