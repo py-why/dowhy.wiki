@@ -67,7 +67,7 @@ Limitations of current API:
 
 A new API call that predicts the outcome based on the treatment and confounders, ideally the Markov Blanket of the outcome. This is called directly after `CausalModel` and can also be refuted (the ideal is that accuracy of the prediction does not change with small changes to underlying distribution or some error in specifying the true causal graph).
 
-`recommend_policy(input_dataframe)`
+`optimize_treatment_policy(input_dataframe)`
 Another new API call that provides the best treatment for any new input such that the desired outcome is achieved. 
 
 # New functionality
