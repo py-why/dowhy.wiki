@@ -14,7 +14,7 @@ The API changes and functionality additions below are largely focused towards th
 3. Supporting refutation and validation methods for these scenarios
 
 
-# API changes 
+# API Extensions
 
 ## Current API
 Say `model` is a CausalModel object. Then, the API contains four steps:
