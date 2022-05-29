@@ -2,7 +2,7 @@ This document outlines the roadmap for DoWhy as a base library for different cau
 
 This is a work-in-progress. We would love to have contributions and feedback from you to shape DoWhy. 
 * If you would like to contribute to any of these features, use the corresponding project page and mark yourself, or start an issue if that's easier.
-* If you would like to suggest any new features or changes, please start a discussion at https://github.com/py-why/dowhy/discussions
+* If you would like to suggest any new features or changes, please start a discussion [here](../../discussions).
 
 ## Guiding Principle: What functionality should be in DoWhy
 
@@ -39,12 +39,12 @@ DoWhy aims to provide:
 
 
 ## Proposed API Changes
-As DoWhy expands to multiple tasks, a functional API (rather than an object-oriented one) can be more convenient and avoid state-keeping in the main codebase. [API proposal for v1](#) discusses these proposed changes. We've started a discussion page here. Eager to hear your feedback.
+As DoWhy expands to multiple tasks, a functional API (rather than an object-oriented one) can be more convenient and avoid state-keeping in the main codebase. [API proposal for v1](API proposal for v1) discusses these proposed changes. We've started a discussion page here. Eager to hear your feedback.
 
 ## Current projects
 
-### Causal discovery
-* Integrate causal discovery algorithms with DoWhy's `learn_graph` API (see [Project](https://github.com/py-why/dowhy/projects/6))
+### Causal discovery (see [Project](../../projects/6))
+* Integrate causal discovery algorithms with DoWhy's `learn_graph` API 
 * Allow users to edit the graph in a seamless way
 
 ### Identification methods (see [Project](https://github.com/microsoft/dowhy/projects/2))
