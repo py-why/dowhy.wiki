@@ -2,7 +2,7 @@ This document outlines the roadmap for DoWhy as a base library for different cau
 
 This is a work-in-progress. We would love to have contributions and feedback from you to shape DoWhy. 
 * If you would like to contribute to any of these features, use the corresponding project page and mark yourself, or start an issue if that's easier.
-* If you would like to suggest any new features or changes, please start a discussion [here](../../discussions).
+* If you would like to suggest any new features or changes, please start a discussion [here](../discussions).
 
 ## Guiding Principle: What functionality should be in DoWhy
 
@@ -43,7 +43,7 @@ As DoWhy expands to multiple tasks, a functional API (rather than an object-orie
 
 ## Current projects
 
-### Causal discovery (see [Project](../../projects/6))
+### Causal discovery (see [Project](../projects/6))
 * Integrate causal discovery algorithms with DoWhy's `learn_graph` API 
 * Allow users to edit the graph in a seamless way
 
