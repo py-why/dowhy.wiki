@@ -4,7 +4,7 @@ This is a work-in-progress. We would love to have contributions and feedback fro
 * If you would like to contribute to any of these features, use the corresponding project page and mark yourself, or start an issue if that's easier.
 * If you would like to suggest any new features or changes, please start a discussion at https://github.com/py-why/dowhy/discussions
 
-## What functionality should be in DoWhy
+## Guiding Principle: What functionality should be in DoWhy
 
 ### Causal Tasks
 
@@ -39,23 +39,30 @@ DoWhy aims to provide:
 
 
 ## Proposed API Changes
+As DoWhy expands to multiple tasks, a functional API (rather than an object-oriented one) can be more convenient and avoid state-keeping in the main codebase. [API proposal for v1](#) discusses these proposed changes. We've started a discussion page here. Eager to hear your feedback.
 
 ## Current projects
 
 ### Causal discovery
 * Integrate causal discovery algorithms with DoWhy's `learn_graph` API (see [Project](https://github.com/py-why/dowhy/projects/6))
+* Allow users to edit the graph in a seamless way
+
 ### Identification methods (see [Project](https://github.com/microsoft/dowhy/projects/2))
-* 
+* Implement more advanced general identification methods, especially in presence of unobserved variables
+* Implement specialized identification strategies for specific graph structures
 
 ### Estimation methods (see [Project](https://github.com/microsoft/dowhy/projects/3))
-* Implement double-ml method
-* Integration with econml for CATE
+* Better interpretation for current estimation methods
+* General estimation for estimands beyond adjustment sets (e.g., estimating output of the ID* algorithm)
 
 ### Refutation methods (see [Project](https://github.com/microsoft/dowhy/projects/1))
-* Synth-validation
-* Prognostic scores as a balance check
+* Refutation methods based on synthetic data generation
+* Non-parametric sensitivity analysis, especially for non-linear CATE estimators
+* Prognostic scores as a balance check and other visualizations
 * Bayesian model criticism
 
 ### Prediction methods
-* Invariant risk minimization
+* Common API for out-of-distribution (OoD) prediction, including domain generalization and subgroup generalization
+* Implementation of causal methods for OoD generalization
+
 
