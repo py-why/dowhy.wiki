@@ -1,6 +1,6 @@
-DoWhy's current API was designed for effect estimation task. As the library expands to more tasks, we revisit some of the design decisions in this doc and propose an updated API. In particular, the most significant change is moving from an object-oriented API to a functional API. Beyond this change, our goal is to retain the current effect estimation API with exactly the same signatures while adding new API functions to include other tasks.
+DoWhy's current API was designed for the effect estimation task. As the library expands to more tasks, we revisit some of the design decisions and propose an updated API. In particular, the most significant change is moving from an object-oriented API to a functional API. Beyond this change, our goal is to retain the current effect estimation API with exactly the same input-output signature while adding new API functions to include other tasks.
 
-As you will see below, the new API has two ways of achieving the same task: 1) the standard way, and 2) using a Graphical Causal Model (GCM). Having access to a fitted GCM simplifies the computation of almost every task, but it requires knowledge of the full causal graph. Hence if the full graph is known, we suggest using the GCM API. For most other tasks, the standard API can be used.
+As you can see below, we envision two ways of achieving the each task: 1) the common API, and 2) using a Graphical Causal Model (GCM). Having access to a fitted GCM simplifies the computation of almost every task, but it requires knowledge of the full causal graph. Hence if the full graph is known, we suggest using the GCM API. For most other tasks, the common API can be used.
 
 Welcome your contributions and feedback. You can join in the discussion page [here](../discussions/).
 
@@ -12,16 +12,16 @@ identified_estimand = m.identify_effect()
 estimate = m.estimate_effect(identified_estimand,                                                                 
                              method="dowhy.propensity_score_matching")
 refute = m.refute_estimate(identified_estimand, estimate,
-                           method=”placebo_treatment_refuter”)
+                           method="placebo_treatment_refuter")
 ```
 
-However, there can be other uses of CausalModel for different tasks. Further, object-oriented methods do not explicitly mention all the inputs required (e.g., the identification method does not require access to data). 
+However, different tasks may need to use the `CausalModel` differently. Further, object-oriented methods do not explicitly mention all the inputs required (e.g., the identification method does not require access to data). 
 
-To make the function arguments explicit and avoid book-keeping for the CausalModel class for different tasks, we propose switching to a functional approach. The idea is that the same code will work in the new API, often just by replacing `CausalModel.method` with `dowhy.method([data,graph])` where the parameters may be optional.
+To make the function arguments explicit and avoid book-keeping inside the CausalModel class for different tasks, we propose switching to a functional approach. The idea is that the same end-user code will work in the new API, often just by replacing `CausalModel.method` with `dowhy.method([data,graph])` where one of the two parameters may be optional.
 
 ## New API proposal for effect estimation
 
-## Standard API
+### Common API
 ```Python
 # Ia. Create a networkx DiGraph as causal graph
 # This can be later expanded to support ADMGs or other mixed graphs
@@ -88,25 +88,27 @@ dowhy.refute_estimate(estimate, estimand, data, causal_graph,
 ```
 
 ## API for new tasks: Causal Prediction
-### Standard API
+Here we describe how the same four steps---modeling, identification, estimation and refutation---can be useful for the causal prediction task. For learning the predictor, DoWhy will support multiple causal representation learning algorithms. Below we show an example code with Invariant Risk Minimization (Arjovsky et al., 2019).
+ 
+### Common API
 
 ```Python
 # Create the graph. In addition to structure, this graph includes node and edge
 # attributes. Node attributes tell us about the node (e.g., domain feature), edge 
 # attributes tell us about the edge(e.g., monotonic effect, etc.)
 graph = nx.DiGraph(..)
-ctx=dowhy.causal_constraints(graph, target_var=”Y”) 
+ctx=dowhy.causal_constraints(graph, target_var="Y") 
 # Alternatively, add the attributes manually. This will be especially useful for 
 # image/language datasets where the graph over input variables is infeasible.
 ctx = [
-       Monotonic_effect(feature_name=”age”, target="Y")
-       ZeroEffect(feature_name=”gender”, target="Y")
-       CustomEffect(feature_name=”educ”, target="Y", effect_fn =fn)
-       AttributeInvariance(domain_variable=”D”, target="Y")
+       Monotonic_effect(feature_name="age", target="Y")
+       ZeroEffect(feature_name="gender", target="Y")
+       CustomEffect(feature_name="educ", target="Y", effect_fn =fn)
+       AttributeInvariance(domain_variable="D", target="Y")
 ]
 
 # Identify whether a predictor is possible, P(Y|do(X)) where X is all the observed parents of Y
-estimand=dowhy.identify_predictor(graph, m, constraints=ctx) # returns whether predictor is possible, if yes, the estimand.
+estimand=dowhy.identify_prediction(graph, m, constraints=ctx) # returns whether predictor is possible, if yes, the estimand.
 
 predm=dowhy.predictors.IRM()
 predm.fit(data)
@@ -115,13 +117,13 @@ ytest=predm.predict(X) # or ytest=predm.do(X)
 dowhy.refute_prediction(ytest, model=predm, graph ...)
 ```
 ### GCM-based API
-The constraints creation steps remain the same. 
+The constraints creation steps remain the same. The prediction now is done by the fitted GCM.
 
 ```Python
 # Assume constraints ctx are provided
-estimand=dowhy.identify_predictor(graph, m, constraints=ctx) 
+estimand=dowhy.identify_prediction(graph, m, constraints=ctx) 
 # (optional) Assign causal models to nodes
-dowhy.set_causal_model(causal_graph, "X", MyConditionalStochasticModel())
+dowhy.set_causal_model(causal_graph, "Y", MyConditionalStochasticModel())
 
 # Auto-assign causal models to nodes and fit them to the data
 scm = dowhy.fit_scm(causal_graph, data)
@@ -134,9 +136,21 @@ dowhy.refute_prediction(ytest, model=scm, graph ...)
 
 ```
 
-The next two tasks support a GCM-based API.
 ## API for new tasks: Attribution
 
+### GCM-based API
+```Python
+```
 
 
 ## API for new tasks: Counterfactual Estimation
+
+Counterfactuals do require access to a fitted GCM. 
+### GCM-based API
+```Python
+# assume causal graph is provided
+scm = dowhy.fit_scm(causal_graph, data)
+identified_cf = dowhy.identify_counterfactual(scm, evidence, action, outcome)
+cf = dowhy.estimate_counterfactual(identified_cf, data)
+dowhy.refute_counterfactual(cf, model=scm)
+```
