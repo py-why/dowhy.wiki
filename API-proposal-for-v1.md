@@ -2,7 +2,7 @@ DoWhy's current API was designed for the effect estimation task. As the library 
 
 As you can see below, we envision two ways of achieving the each task: 1) the common API, and 2) using a Graphical Causal Model (GCM). Having access to a fitted GCM simplifies the computation of almost every task, but it requires knowledge of the full causal graph. Hence if the full graph is known, we suggest using the GCM API. For most other tasks, the common API can be used.
 
-Welcome your contributions and feedback. You can join in the discussion page [here](../discussions/).
+Welcome your contributions and feedback. You can join in the discussion page [here](../discussions/429).
 
 ## Current API for effect estimation
 DoWhy started out by using a CausalModel class for the effect estimation task, and the current API provides an easy four-step process. 
