@@ -134,8 +134,9 @@ dowhy.refute_prediction(ytest, model=scm, graph ...)
 
 ```
 
-## API for new tasks: GCM-based attribution
+The next two tasks support a GCM-based API.
+## API for new tasks: Attribution
 
 
 
-## API for new tasks:
+## API for new tasks: Counterfactual Estimation
