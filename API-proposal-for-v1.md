@@ -86,8 +86,56 @@ dowhy.refute_estimate(estimate, estimand, data, causal_graph,
                       method_name="random_common_cause")
 
 ```
+
+## API for new tasks: Causal Prediction
+### Standard API
+
+```Python
+# Create the graph. In addition to structure, this graph includes node and edge
+# attributes. Node attributes tell us about the node (e.g., domain feature), edge 
+# attributes tell us about the edge(e.g., monotonic effect, etc.)
+graph = nx.DiGraph(..)
+ctx=dowhy.causal_constraints(graph, target_var=”Y”) 
+# Alternatively, add the attributes manually. This will be especially useful for 
+# image/language datasets where the graph over input variables is infeasible.
+ctx = [
+       Monotonic_effect(feature_name=”age”, target="Y")
+       ZeroEffect(feature_name=”gender”, target="Y")
+       CustomEffect(feature_name=”educ”, target="Y", effect_fn =fn)
+       AttributeInvariance(domain_variable=”D”, target="Y")
+]
+
+# Identify whether a predictor is possible, P(Y|do(X)) where X is all the observed parents of Y
+estimand=dowhy.identify_predictor(graph, m, constraints=ctx) # returns whether predictor is possible, if yes, the estimand.
+
+predm=dowhy.predictors.IRM()
+predm.fit(data)
+ytest=predm.predict(X) # or ytest=predm.do(X)
+
+dowhy.refute_prediction(ytest, model=predm, graph ...)
+```
+### GCM-based API
+The constraints creation steps remain the same. 
+
+```Python
+# Assume constraints ctx are provided
+estimand=dowhy.identify_predictor(graph, m, constraints=ctx) 
+# (optional) Assign causal models to nodes
+dowhy.set_causal_model(causal_graph, "X", MyConditionalStochasticModel())
+
+# Auto-assign causal models to nodes and fit them to the data
+scm = dowhy.fit_scm(causal_graph, data)
+
+# Predict 
+# do operation produces interventional samples
+ytest = np.mean(dowhy.do(scm, estimand, input_values=X))
+
+dowhy.refute_prediction(ytest, model=scm, graph ...)
+
+```
+
 ## API for new tasks: GCM-based attribution
 
-## API for new tasks: Prediction
+
 
 ## API for new tasks:
