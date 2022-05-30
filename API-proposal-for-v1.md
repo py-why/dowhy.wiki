@@ -137,11 +137,18 @@ dowhy.refute_prediction(ytest, model=scm, graph ...)
 ```
 
 ## API for new tasks: Attribution
+Our current plans include GCM-based attribution. Looking for suggestions on non-GCM based methods for causal attribution.
 
 ### GCM-based API
 ```Python
+# Fit an SCM as before
+# Analyze root causes from anomalous data.
+anomaly_scores = dowhy.anomaly_scores(scm, potentially_anomalous_data)
+# Perform interventional analysis on particular node. Both soft and hard(do) intervention supported.
+intervention_samples = dowhy.intervene(scm, target_node="X", intervention_func)
+# Attribute distribution changes
+change_attributions = dowhy.distribution_change(scm, data, new_data)
 ```
-
 
 ## API for new tasks: Counterfactual Estimation
 
