@@ -16,7 +16,7 @@ A guiding principle is that if it is a fundamental causal task that will be usef
 
 As an example of a task outside the scope of DoWhy (but where DoWhy can be used as a base library), consider model explanation and evaluation of bias in a model. Effect estimation or attribution in DoWhy can be repurposed to build a solution for model explanation or fairness, but those exist better in a separate library focused on ML responsibility.
 
-### Functionalities
+### (Long-term) Functionalities
 
 In addition, DoWhy should include certain core functionalities that enable the four tasks above. 
 1.	Causal discovery (learning a graph)
