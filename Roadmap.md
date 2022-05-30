@@ -1,8 +1,8 @@
 This document outlines the roadmap for DoWhy as a base library for different causal tasks. While DoWhy has started out as a causal effect estimation library, the associated DoWhy capabilities of manipulating causal graphs, identification and refutation apply to a wide variety of causal tasks including prediction, counterfactual estimation, and attribution. Below we outline future directions for DoWhy that defines the planned core capabilities and show how combinations of the core capabilities can provide “recipes” for different causal tasks. 
 
 This is a work-in-progress. We would love to have contributions and feedback from you to shape DoWhy. 
-* If you would like to contribute to any of these features, use the corresponding project page and mark yourself, or start an issue if that's easier.
-* If you would like to suggest any new features or changes, please start a discussion [here](../discussions).
+* If you would like to contribute to any of these features, use the corresponding project page and mark yourself, or [raise an issue](../issues) if that's easier.
+* If you would like to suggest any new features or changes, please [start a discussion](../discussions).
 
 ## Guiding Principle: What functionality should be in DoWhy
 
@@ -39,7 +39,7 @@ DoWhy aims to provide:
 
 
 ## Proposed API Changes
-As DoWhy expands to multiple tasks, a functional API (rather than an object-oriented one) can be more convenient and avoid state-keeping in the main codebase. [API proposal for v1](API proposal for v1) discusses these proposed changes. We've started a discussion page here. Eager to hear your feedback.
+As DoWhy expands to multiple tasks, a functional API (rather than an object-oriented one) can be more convenient and avoid state-keeping in the main codebase. [API proposal for v1](./API-proposal-for-v1) discusses these proposed changes. We've started a discussion page here. Eager to hear your feedback.
 
 ## Current projects
 
@@ -47,15 +47,15 @@ As DoWhy expands to multiple tasks, a functional API (rather than an object-orie
 * Integrate causal discovery algorithms with DoWhy's `learn_graph` API 
 * Allow users to edit the graph in a seamless way
 
-### Identification methods (see [Project](https://github.com/microsoft/dowhy/projects/2))
+### Identification methods (see [Project](../projects/2))
 * Implement more advanced general identification methods, especially in presence of unobserved variables
 * Implement specialized identification strategies for specific graph structures
 
-### Estimation methods (see [Project](https://github.com/microsoft/dowhy/projects/3))
+### Estimation methods (see [Project](../projects/3))
 * Better interpretation for current estimation methods
 * General estimation for estimands beyond adjustment sets (e.g., estimating output of the ID* algorithm)
 
-### Refutation methods (see [Project](https://github.com/microsoft/dowhy/projects/1))
+### Refutation methods (see [Project](../projects/1))
 * Refutation methods based on synthetic data generation
 * Non-parametric sensitivity analysis, especially for non-linear CATE estimators
 * Prognostic scores as a balance check and other visualizations
