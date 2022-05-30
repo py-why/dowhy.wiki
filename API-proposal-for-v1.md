@@ -1,5 +1,7 @@
 DoWhy's current API was designed for effect estimation task. As the library expands to more tasks, we revisit some of the design decisions in this doc and propose an updated API. In particular, the most significant change is moving from an object-oriented API to a functional API. Beyond this change, our goal is to retain the current effect estimation API with exactly the same signatures while adding new API functions to include other tasks.
 
+As you will see below, the new API has two ways of achieving the same task: 1) the standard way, and 2) using a Graphical Causal Model (GCM). Having access to a fitted GCM simplifies the computation of almost every task, but it requires knowledge of the full causal graph. Hence if the full graph is known, we suggest using the GCM API. For most other tasks, the standard API can be used.
+
 Welcome your contributions and feedback. You can join in the discussion page [here](../discussions/).
 
 ## Current API for effect estimation
@@ -15,9 +17,11 @@ refute = m.refute_estimate(identified_estimand, estimate,
 
 However, there can be other uses of CausalModel for different tasks. Further, object-oriented methods do not explicitly mention all the inputs required (e.g., the identification method does not require access to data). 
 
-## New API proposal for effect estimation
 To make the function arguments explicit and avoid book-keeping for the CausalModel class for different tasks, we propose switching to a functional approach. The idea is that the same code will work in the new API, often just by replacing `CausalModel.method` with `dowhy.method([data,graph])` where the parameters may be optional.
 
+## New API proposal for effect estimation
+
+## Standard API
 ```Python
 # Ia. Create a networkx DiGraph as causal graph
 # This can be later expanded to support ADMGs or other mixed graphs
@@ -52,6 +56,36 @@ dowhy.refute_estimate(estimate, estimand, data, causal_graph,
 
 ```
 
+### GCM-based API
+
+```Python
+# I. Create a networkx DiGraph as causal graph
+causal_graph = networkx.DiGraph(...)
+
+
+# II. Identify causal effect and return target estimands
+estimand = dowhy.identify_effect(causal_graph
+                                 action_node=["X1", “X2”], 
+                                 outcome_node="Y",
+                                 observed_nodes=...)
+
+# III-pre. (optional) Assign causal models to nodes
+dowhy.set_causal_model(causal_graph, "X", MyConditionalStochasticModel())
+
+# IIIa. Auto-assign causal models to nodes and fit them to the data
+scm = dowhy.fit_scm(causal_graph, data)
+
+# IIIb. Estimate effect 
+# do operation produces interventional samples
+Y1 = dowhy.do(scm, estimand, input_values=[1])
+Y0 = dowhy.do(scm, estimand, input_values=[1])
+estimate = np.mean(Y1) – np.mean(Y0)
+
+# IV. Refute estimate (same as before)
+dowhy.refute_estimate(estimate, estimand, data, causal_graph,
+                      method_name="random_common_cause")
+
+```
 ## API for new tasks: GCM-based attribution
 
 ## API for new tasks: Prediction
