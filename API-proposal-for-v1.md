@@ -1,6 +1,6 @@
 DoWhy's current API was designed for the effect estimation task. As the library expands to more tasks, we revisit some of the design decisions and propose an updated API. In particular, the most significant change is moving from an object-oriented API to a functional API. Beyond this change, our goal is to retain the current effect estimation API with exactly the same input-output signature while adding new API functions to include other tasks.
 
-As you can see below, we envision two ways of achieving the each task: 1) the common API, and 2) using a Graphical Causal Model (GCM). Having access to a fitted GCM simplifies the computation of almost every task, but it requires knowledge of the full causal graph. Hence if the full graph is known, we suggest using the GCM API. For most other tasks, the common API can be used.
+As you can see below, we envision two ways of achieving the each task: 1) the task-specific API, and 2) using a Graphical Causal Model (GCM). Having access to a fitted GCM simplifies the computation of almost every task, but it requires knowledge of the full causal graph. Hence if the full graph is known, we suggest using the GCM API. For most other tasks, the common API can be used.
 
 Welcome your contributions and feedback. You can join in the discussion page [here](../discussions/429).
 
@@ -21,7 +21,7 @@ To make the function arguments explicit and avoid book-keeping inside the Causal
 
 ## New API proposal for effect estimation
 
-### Common API
+### Effect inference API
 ```Python
 # Ia. Create a networkx DiGraph as causal graph
 # This can be later expanded to support ADMGs or other mixed graphs
@@ -90,7 +90,7 @@ dowhy.refute_estimate(estimate, estimand, data, causal_graph,
 ## API for new tasks: Causal Prediction
 Here we describe how the same four steps---modeling, identification, estimation and refutation---can be useful for the causal prediction task. For learning the predictor, DoWhy will support multiple causal representation learning algorithms. Below we show an example code with Invariant Risk Minimization (Arjovsky et al., 2019).
  
-### Common API
+### Prediction API
 
 ```Python
 # Create the graph. In addition to structure, this graph includes node and edge
@@ -116,7 +116,7 @@ ytest=predm.predict(X) # or ytest=predm.do(X)
 
 dowhy.refute_prediction(ytest, model=predm, graph ...)
 ```
-### GCM-based API
+### GCM-based Prediction API
 The constraints creation steps remain the same. The prediction now is done by the fitted GCM.
 
 ```Python
