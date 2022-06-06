@@ -25,7 +25,7 @@ In addition, DoWhy should include certain core functionalities that enable the f
 4.	Refutations (validate causal assumptions) [Implemented][Long-term]
 5.	Expressing causal assumptions in a user-friendly way (beyond graphs) [Long-term]
 6.	Causal representation learning [Short-term]
-7.	Generating interventional distribution (joint or targeted) [Short-term]
+7.	Generating interventional distribution (joint or targeted) [Implemented, Pre-release][Short-term]
 
 By combining these functionalities, different causal tasks can be performed.
 
