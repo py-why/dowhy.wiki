@@ -16,16 +16,16 @@ A guiding principle is that if it is a fundamental causal task that will be usef
 
 As an example of a task outside the scope of DoWhy (but where DoWhy can be used as a base library), consider model explanation and evaluation of bias in a model. Effect estimation or attribution in DoWhy can be repurposed to build a solution for model explanation or fairness, but those exist better in a separate library focused on ML responsibility.
 
-### (Long-term) Functionalities
+### Causal Functionalities
 
-In addition, DoWhy should include certain core functionalities that enable the four tasks above. 
-1.	Causal discovery (learning a graph)
-2.	Building an SCM (fitting edges of the graph)
-3.	Causal identification (checking if a desired quantity is estimable from data)
-4.	Refutations (validate causal assumptions)
-5.	Expressing causal assumptions in a user-friendly way (beyond graphs)
-6.	Causal representation learning
-7.	Generating interventional distribution (joint or targeted)
+In addition, DoWhy should include certain core functionalities that enable the four tasks above. We tag each task by their status: Implemented, short-term goal, long-term goal. That said, all functionalities can benefit from more community contributions to make them more useful and robust. For example, while the refutation functionality is implemented for average causal effect, we'd like to extend it to conditional ATE and other tasks such as prediction and attribution, as a long-term goal.
+1.	Causal discovery (learning a graph) [Short-term]
+2.	Building an SCM (fitting edges of the graph) [Implemented, Pre-release]
+3.	Causal identification (checking if a desired quantity is estimable from data) [Implemented]
+4.	Refutations (validate causal assumptions) [Implemented][Long-term]
+5.	Expressing causal assumptions in a user-friendly way (beyond graphs) [Long-term]
+6.	Causal representation learning [Short-term]
+7.	Generating interventional distribution (joint or targeted) [Short-term]
 
 By combining these functionalities, different causal tasks can be performed.
 
