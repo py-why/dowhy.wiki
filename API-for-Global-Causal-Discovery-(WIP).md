@@ -217,9 +217,9 @@ def get_effect(context):
                 }
         )
         dag = cextend(pdag)
-        estimand = dowhy.identify_effect(causal_graph
-                                 action_node="X", 
-                                 outcome_node="Y",
+        estimand = dowhy.identify_effect(dag,
+                                 action_node="A", 
+                                 outcome_node="B",
                                  observed_nodes=...)
         estimator = dowhy.LinearRegressionEstimator(estimand)
         estimator.fit(context.data)
