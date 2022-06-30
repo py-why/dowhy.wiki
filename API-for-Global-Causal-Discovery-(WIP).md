@@ -54,7 +54,7 @@ context = BayesianContext(
                 }
 )
 
-from dowhy.discovery.score_based import learn_graph
+from dowhy.discovery import learn_graph
 causal_graph = learn_graph(context, score="bde")
 
 # Edgewise-priors
@@ -84,7 +84,7 @@ Another strength of DoWhy is how it makes the choice of estimator algorithm an a
 
 ```Python
 # Constraint-based
-from dowhy.discovery.constraint_based import learn_graph
+from dowhy.discovery import learn_graph
 cpdag = learn_graph(
         context,
         method="constraint.pc",
