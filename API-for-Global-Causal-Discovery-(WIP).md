@@ -15,6 +15,20 @@ context = Context(data=df)
 model = learn_graph(context)
 ```
 
+### Latent variables
+
+Users should have the ability to specify the existence of latent variables and how they interact with observed variables.
+
+```Python
+context = Context(
+                variables={'A', 'B', ...},
+                latents={'B'},
+                data=df, # assert variables - set(df.columns) == latents
+                ...
+)
+```
+It is not clear how many existing algorithms would use such information, but we might modify these algorithms such that the do.
+
 ### Include and exclude list
 
 Include and exclude lists are highly effective ways to elicit expert knowledge and reduce the size of the search space.
