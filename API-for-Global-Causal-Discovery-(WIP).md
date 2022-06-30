@@ -1,12 +1,10 @@
-# API proposal for global causal discovery
-
 Global causal discovery refers to learning causal structure between a set of variables observed in data. 
 
-## Bias towards "context" over data
+# Bias towards "context" over data
 
 A key differentiator of PyWhy causal discovery should be a departure from "data-first causal discovery," where users provide data as the primary input to a discovery algorithm.  This problem with this approach is that it encourages novice users to see the algorithm as a philosopher's stone that converts data to causal relationships.  With this mindset, users tend surrender the task of providing domain-specific assumptions that enable identifiability to the algorithm.  In contrast, DoWhy's key strength is how it guides users to specifying domain assumptions up front (in the form of a DAG) before the data is added, and then addresses identifiability given those assumptions and data.  Global causal discovery should follow this same pattern.
 
-### Base case
+## Base case
 
 We propose a `Context` data structure that stores assumptions, domain knowledge, include/exclude lists, priors, and other contexts *along side* data.  This `Context` object is what we passed to a discovery algorithm. In the basic "assumption-free" case, context is only the data.
 
@@ -15,7 +13,7 @@ context = Context(data=df)
 model = learn_graph(context)
 ```
 
-### Latent variables
+## Latent variables
 
 Users should have the ability to specify the existence of latent variables and how they interact with observed variables.
 
@@ -29,7 +27,7 @@ context = Context(
 ```
 It is not clear how many existing algorithms would use such information, but we might modify these algorithms such that the do.
 
-### Include and exclude list
+## Include and exclude list
 
 Include and exclude lists are highly effective ways to elicit expert knowledge and reduce the size of the search space.
 
@@ -41,7 +39,7 @@ context = Context(
 )
 ```
 
-### Bayesian priors
+## Bayesian priors
 
 ```Python
 # Pseudocounts for Dirichlet priors
@@ -74,11 +72,11 @@ context = BayesianContext(
 graph = learn_graph(context, score="bde")
 ```
 
-### Other context
+## Other context
 
 The context abstraction should free developers to innovate on new ways to elicit domain knowledge and constraints from the users.
 
-## Algorithm-as-argument
+# Algorithm-as-argument
 
 Another strength of DoWhy is how it makes the choice of estimator algorithm an argument to a function.  The algorithm-as-argument pattern reduces the focus on the algorithm, enables the user to focus on the assumption, and empowers the user to compare results of different algorithms.  This spec proposes a similar approach for specifying the learning algorithm.
 
@@ -149,7 +147,7 @@ cpdag = learn_graph(
 
 The costs of this approach is that the `method_params` argument becomes verbose and error prone.  
 
-## Representations for equivalence classes as default
+# Representations for equivalence classes as default
 
 Discovery algorithms should return equivalence class graph representations (CPDAGs, PAGs) by default.  For example, a score-based algorithm returns a DAG, but that DAG should be converted to a CPDAG before being output to the user.  This explicity exposes identifiability to the user.
 
