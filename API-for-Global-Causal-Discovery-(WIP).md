@@ -195,13 +195,13 @@ def get_pdags(context):
 pdags = map(contexts, get_pdags)
 ```
 
-Assemble averaging can reduce a list of graphs into a concensus graph.
+Assemble averaging can reduce a list of graphs into a consensus graph.
 
 ```Python
-pdag = concensus_graph(pdags)
+pdag = consensus_graph(pdags)
 ```
 
-However, the user should be able to do an end-to-end workflow in the concensus setting.
+However, the user should be able to do an end-to-end workflow in the consensus setting.
 
 ```Python
 
