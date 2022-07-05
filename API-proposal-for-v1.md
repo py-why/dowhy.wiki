@@ -28,8 +28,6 @@ To make the function arguments explicit and avoid book-keeping inside the Causal
 # But the assumption is that the object will be a networkx Graph object or at least follows the basic graph interface that we define below.
 causal_graph = networkx.DiGraph(...)
 # Ia. [Alternative] uses causal discovery
-# Using LiNGAM (an example of causal discovery)
-causal_graph = dowhy.discover.DirectLingam().learn_graph(data)
 # user can edit the graph after visualizing it, using standard networkx operations
 ...
 # Ib. The user can validate whether the constraints from the graph are satisfied by data
