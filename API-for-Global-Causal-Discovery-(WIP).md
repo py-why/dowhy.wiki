@@ -39,6 +39,8 @@ context = Context(
 )
 ```
 
+Internally, these are transformed to networkx graphs themselves for easy parsing of edges.
+
 ## Bayesian priors
 
 ```Python
@@ -76,7 +78,15 @@ graph = learn_graph(context, method=bde)
 
 ## Other context
 
-The context abstraction should free developers to innovate on new ways to elicit domain knowledge and constraints from the users.
+The context abstraction should free developers to innovate on new ways to elicit domain knowledge and constraints from the users. Some examples that are not fully flushed out that come to mind is partial knowledge of non-ancestors, or non-descendants.
+
+```Python
+context = NonRelationContext(
+             non_descendants=[('a', 'b'), ('a', 'c')],
+             non_ancestors=[('b', 'd')])
+```
+
+Whether or not the context is used is subject to the underlying algorithms that are passed the context.
 
 # Algorithm-as-argument
 
@@ -132,6 +142,20 @@ cpdag = learn_graph(
         method=anm,
         ...
 )
+```
+
+# Advanced Usage of Algorithms
+
+Besides the `learn_graph` entrypoint for high-level users, more experienced users can work with the algorithms themselves following a scikit-learn-like API with `fit()`.
+
+```Python
+discoverer1= PC(test="chi-squared", alpha=.05)
+discoverer1.fit(context)
+cpdag = discoverer1.graph_
+separating_sets = discoverer1.sep_sets_
+
+discoverer2 = BIC()
+discoverer2.fit(context)
 ```
 
 # Representations for equivalence classes as default
