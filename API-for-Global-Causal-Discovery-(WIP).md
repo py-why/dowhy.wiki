@@ -83,69 +83,54 @@ Another strength of DoWhy is how it makes the choice of estimator algorithm an a
 ```Python
 # Constraint-based
 from dowhy.discovery import learn_graph
+from dowhy.discovery.contraintbased import PC, GS
+
+discoverer1= PC(test="chi-squared", alpha=.05)
+discoverer2= GS(test="chi-squared", alpha=.05)
+
 cpdag = learn_graph(
         context,
-        method="constraint.pc",
-        method_params={
-                "test": "chi-squared",
-                "alpha": 0.05
-        }
+        method=discoverer1
 )
 cpdag = learn_graph(
         context,
-        method="constraint.gs",
-        method_params={
-                "test": "chi-squared",
-                "alpha": 0.05
-        }
+        method=discoverer2,
 )
+
+from dowhy.discovery.scorebased import BIC
 
 # Score-based
 cpdag = learn_graph(
         context,
-        method="score",
-        method_params={
-                "score": "bic",
-                "search_algo": "hill-climbing"
-        }
+        method=BIC()
 )
 
+from dowhy.discovery.hybrid import mmhc
+
 # Hybrid (e.g. max-min hill climbing)
+discovery = mmhc(maximize="bic", search="hill-climbing", restrict="chi-squared", alpha=.05)
 cpdag = learn_graph(
         context,
-        method="hybrid.mmhc",
-        method_params={
-                "maximize": {
-                        "score": "bic",
-                        "search_algo": "hill-climbing"
-                },
-                "restrict": {
-                        "test": "chi-squared",
-                        "alpha": 0.05
-                }
-                
-        }
+        method=discovery
 )
 
 # Functional
 cpdag = learn_graph(
         context,
-        method="functional.VARLiNGAM",
+        method=varlingam,
         ...
 )
 cpdag = learn_graph(
         context,
-        method="functional.PostNonLinear",
+        method=postnonlinear,
         ...
 )
 cpdag = learn_graph(
         context,
-        method="functional.ANM",
+        method=anm,
         ...
 )
 ```
-
-The costs of this approach is that the `method_params` argument becomes verbose and error prone.  
 
 # Representations for equivalence classes as default
 
@@ -185,11 +170,7 @@ contexts = [get_context(boot_df) for boot_df in bootstrap_dfs]
 def get_pdags(context):
         return learn_graph(
                 context,
-                method="score",
-                method_params={
-                        "score": "bic",
-                        "search_algo": "hill-climbing"
-                }
+                method=score_discoverer,
         )
 
 pdags = map(contexts, get_pdags)
@@ -208,11 +189,7 @@ However, the user should be able to do an end-to-end workflow in the consensus s
 def get_effect(context):
         pdag = learn_graph(
                 context,
-                method="score",
-                method_params={
-                        "score": "bic",
-                        "search_algo": "hill-climbing"
-                }
+                method=score_discoverer
         )
         dag = cextend(pdag)
         estimand = dowhy.identify_effect(dag,
