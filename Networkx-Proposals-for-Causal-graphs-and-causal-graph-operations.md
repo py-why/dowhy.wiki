@@ -8,7 +8,7 @@ Causality uses graphs with different types of edges in the same graph. For examp
 
 # MixedEdge Graph Class Extension
 
-We propose a `MixedEdge` graph class that allows arbitrary combinations of existing `Graph` or `DiGraph` classes. 
+We propose a `MixedEdge` graph class that allows arbitrary combinations of existing `Graph` or `DiGraph` classes. This could of course be extended to support `MultiMixedEdge` graph class in the future as well.
 
 ```Python
 class MixedEdgeGraph:
@@ -42,6 +42,15 @@ class CPDAG(MixedEdgeGraph):
 
 # instantiate the CPDAG
 cpdag = CPDAG(nx.DiGraph, nx.Graph)
+
+
+class PAG(MixedEdgeGraph):
+    def __init__(self, directed_data, undirected_data, circular_data):
+        super().__init__([directed_data, undirected_data, circular_data], edge_types=['directed', 'undirected', 'circle'])
+
+    # API layer for users to work with the specific types of edges
+    def add_circle_endpoint(self, u, v):
+        super().add_edge(u, v, edge_type='circle')
 ```
 
 # MixedEdge Graph Algorithms
