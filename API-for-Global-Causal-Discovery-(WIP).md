@@ -53,7 +53,9 @@ context = BayesianContext(
 )
 
 from dowhy.discovery import learn_graph
-causal_graph = learn_graph(context, score="bde")
+from dowhy.discovery.scorebased import BDE
+bde=BDE()
+causal_graph = learn_graph(context, method=bde)
 
 # Edgewise-priors
 
@@ -69,7 +71,7 @@ context = BayesianContext(
                 },
                 data=df
 )
-graph = learn_graph(context, score="bde")
+graph = learn_graph(context, method=bde)
 ```
 
 ## Other context
