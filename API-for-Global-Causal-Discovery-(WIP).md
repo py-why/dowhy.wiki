@@ -139,11 +139,7 @@ Discovery algorithms should return equivalence class graph representations (CPDA
 ```Python
 cpdag = learn_graph(
         context,
-        method="score",
-        method_params={
-                "score": "bic",
-                "search_algo": "hill-climbing"
-        }
+        method=score_discoverer
 )
 ```
 
