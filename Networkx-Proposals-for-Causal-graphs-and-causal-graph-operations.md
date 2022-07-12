@@ -95,7 +95,7 @@ pag = PAG(nx.DiGraph, nx.Graph, nx.DiGraph)
 
 # MixedEdge Graph Algorithms
 
-MixedEdge graphs are useful mainly in causality, so we propose similar to `bipartite` submodule in `networkx` to add a `causal` submodule that has graph traversal algorithms for mixededge graphs. The most relevant one would be that of "m-separation", which generalizes "d-separation".
+MixedEdge graphs are useful mainly in causality, so we propose similar to `bipartite` submodule in `networkx` to add a `causal` submodule that has graph traversal algorithms for mixededge graphs. The most relevant one would be that of "m-separation", which generalizes "d-separation". Similar to [bipartite in networkx](https://networkx.org/documentation/stable/reference/algorithms/bipartite.html), we can also have some "convention" that is used in networkx to represent the different types of edges we want to analyze in each algorithm. In this case, networkx has the convention that there is an edge_type named 'directed' and an edge type named 'bidirected' when running `m_separated`.
 
 ```Python
 def m_separated(G, x, y, z, directed_edge_name='directed', bidirected_edge_name='bidirected'):
@@ -154,6 +154,23 @@ def has_discriminating_path(G, u, v, w):
 ```
 
 Note this is similar to other path algorithms, where networkx provides a function to i) enumerate all paths of a certain type, ii) check if there is a path, iii) check if a path exhibits certain properties. (e.g. https://networkx.org/documentation/stable/reference/algorithms/shortest_paths.html)
+
+## Other Basic Causal Functions
+
+Similar to [bipartite in networkx](https://networkx.org/documentation/stable/reference/algorithms/bipartite.html), we could also have common basic functions to help causality-focused users:
+
+```Python
+def to_dot(graph):
+    # convert graph to DOT language
+
+def compute_v_structures(graph):
+    # iterate to compute all v-structures i.e. A -> B <- C in a graph
+
+def compute_minimal_separating_set(graph, x, y):
+    # compute minimal d/m-separating set between x and y in the graph
+
+...
+```
 
 ## Discussion Page
 
