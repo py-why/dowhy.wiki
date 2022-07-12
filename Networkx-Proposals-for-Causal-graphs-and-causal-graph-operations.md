@@ -58,6 +58,8 @@ class ADMG(MixedEdgeGraph):
     @property
     def c_components(self):
         return nx.connected_components(self.bidirected_edge_graph)
+
+    ...
 ```
 
 We could also subclass the `MixedEdgeGraph` with equivalence classes, where we have again different types of edges.
@@ -70,6 +72,8 @@ class CPDAG(MixedEdgeGraph):
     # API layer for users to work with the specific types of edges
     def add_undirected_edge(self, u, v):
         super().add_edge(u, v, edge_type='undirected')
+    
+    ...
 
 # We can also use the ADMG defined functions in the PAG as well
 class PAG(MixedEdgeGraph, ADMG):
@@ -82,6 +86,8 @@ class PAG(MixedEdgeGraph, ADMG):
 
     def potential_parents(self, u):
         # return the directed edge parents of u and circle edges pointing to u
+    
+    ...
 
 # instantiate the PAG
 pag = PAG(nx.DiGraph, nx.Graph, nx.DiGraph)
@@ -135,6 +141,19 @@ def _convert_latent_to_unobserved_confounders(G: ADMG) -> ADMG:
 ```
 
 Other algorithms also can be proposed, such as discriminating paths, uncovered paths, etc. These are traversal algorithms that operate over specifically mixed edges.
+
+```Python
+def discriminating_path(G, directed_edge_name='directed', bidirected_edge_name='bidirected'):
+    # compute discriminating paths in the graph
+
+def is_discriminating_path(G, path):
+    # check if the path is a discriminating path
+
+def has_discriminating_path(G, u, v, w):
+    # check if there is a discriminating path along u, v, w
+```
+
+Note this is similar to other path algorithms, where networkx provides a function to i) enumerate all paths of a certain type, ii) check if there is a path, iii) check if a path exhibits certain properties. (e.g. https://networkx.org/documentation/stable/reference/algorithms/shortest_paths.html)
 
 ## Discussion Page
 
