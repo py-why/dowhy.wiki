@@ -13,8 +13,18 @@ We propose a `MixedEdge` graph class that allows arbitrary combinations of exist
 ```Python
 class MixedEdgeGraph:
     def __init__(self, graphs: List, edge_types: List):
+        # do some error checking
+        ...
+
+        self.graphs = graphs
+        self.edge_types = edge_types
 
     def add_edge(self, u, v, edge_type):
+        if edge_type not in self.edge_types:
+            raise Error
+
+        edge_idx = edge_types.index(edge_type)
+        self.graphs[edge_idx].add_edge(u, v)
 
     def has_edge(self, u, v, edge_type):
     
@@ -28,8 +38,25 @@ class MixedEdgeGraph:
         # return Adjacencies over all/any type of edge
 ```
 
-This would serve as a "new" base class since it would not inherit from any of the existing networkx graphs, but rather serve
-as an API layer for allowing any arbitrary combination of graphs that represent different edge types. Here are a few examples of usage in downstream packages.
+This would serve as a "new" base class since it would not inherit from any of the existing networkx graphs, but rather serve as an API layer for allowing any arbitrary combination of graphs that represent different edge types. Here are a few examples of usage in downstream packages. These explicit implementations of causal graphs ideally should be **lightweight** and extend the networkx-API layer to provide more nuanced functionality for causality users.
+
+```Python
+class ADMG(MixedEdgeGraph):
+    def __init__(self, directed_data, bidirected_data):
+        super().__init__([directed_data, bidirected_data], edge_types=['directed', 'bidirected'])
+
+    def do(self, u):
+        # apply do intervention and intervene on the graph
+
+    def soft_do(self, nodes):
+        # apply soft intervention on a set of nodes by adding a F-node for example
+    
+    @property
+    def c_components(self):
+        return nx.connected_components(self.bidirected_edge_graph)
+```
+
+We could also subclass the `MixedEdgeGraph` with equivalence classes, where we have again different types of edges.
 
 ```Python
 class CPDAG(MixedEdgeGraph):
@@ -40,17 +67,20 @@ class CPDAG(MixedEdgeGraph):
     def add_undirected_edge(self, u, v):
         super().add_edge(u, v, edge_type='undirected')
 
-# instantiate the CPDAG
-cpdag = CPDAG(nx.DiGraph, nx.Graph)
-
-
-class PAG(MixedEdgeGraph):
+# We can also use the ADMG defined functions in the PAG as well
+class PAG(MixedEdgeGraph, ADMG):
     def __init__(self, directed_data, undirected_data, circular_data):
         super().__init__([directed_data, undirected_data, circular_data], edge_types=['directed', 'undirected', 'circle'])
 
     # API layer for users to work with the specific types of edges
     def add_circle_endpoint(self, u, v):
         super().add_edge(u, v, edge_type='circle')
+
+    def potential_parents(self, u):
+        # return the directed edge parents of u and circle edges pointing to u
+
+# instantiate the PAG
+pag = PAG(nx.DiGraph, nx.Graph, nx.DiGraph)
 ```
 
 # MixedEdge Graph Algorithms
@@ -59,13 +89,45 @@ MixedEdge graphs are useful mainly in causality, so we propose similar to `bipar
 
 ```Python
 def m_separated(G, x, y, z, directed_edge_name='directed', bidirected_edge_name='bidirected'):
-    check_G_is_mixed_edge_graph(G)
+    # check that G is a mixed edge graph with the edge-graph names corresponding to
+    # 'directed' and 'bidirected'.
+    check_G(G)
 
     # convert G to a DAG by converting all bidirected edges to unobserved confounders
-    dag_G = mixed_edge_to_dag(G)
+    dag_G = _convert_latent_to_unobserved_confounders(G)
 
     # run d-separation
     return d_separated(dag_G, x, y, z)
+
+def _convert_latent_to_unobserved_confounders(G: ADMG) -> ADMG:
+    """Convert all bidirected edges to unobserved confounders.
+
+    Parameters
+    ----------
+    G : ADMG
+        A causal graph with bidirected edges.
+
+    Returns
+    -------
+    G_copy : ADMG
+        A networkx DiGraph that is a fully specified DAG with unobserved
+        variables added in place of bidirected edges.
+    """
+    uc_label = "Unobserved Confounders"
+    G_copy = G.copy()
+
+    # for every bidirected edge, add a new node
+    for idx, latent_edge in enumerate(G.c_component_graph.edges):
+        G_copy.add_node(f"U{idx}", label=uc_label, observed="no")
+
+        # then add edges from the new UC to the nodes
+        G_copy.add_edge(f"U{idx}", latent_edge[0])
+        G_copy.add_edge(f"U{idx}", latent_edge[1])
+
+        # remove the actual bidirected edge
+        G_copy.remove_bidirected_edge(*latent_edge)
+
+    return G_copy
 ```
 
 Other algorithms also can be proposed, such as discriminating paths, uncovered paths, etc. These are traversal algorithms that operate over specifically mixed edges.
