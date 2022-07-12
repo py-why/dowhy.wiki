@@ -70,6 +70,10 @@ def m_separated(G, x, y, z, directed_edge_name='directed', bidirected_edge_name=
 
 Other algorithms also can be proposed, such as discriminating paths, uncovered paths, etc. These are traversal algorithms that operate over specifically mixed edges.
 
+## Discussion Page
+
+See here for discussions on the proposal outlined here: https://github.com/py-why/dowhy/discussions/525
+
 ## References
 
 [1] https://github.com/networkx/networkx/discussions/5811
