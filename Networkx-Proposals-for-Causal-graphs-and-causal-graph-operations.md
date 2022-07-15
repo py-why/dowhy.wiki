@@ -40,7 +40,7 @@ class MixedEdgeGraph:
 
 This would serve as a "new" base class since it would not inherit from any of the existing networkx graphs, but rather serve as a generic API layer for allowing any arbitrary combination of graphs that represent different edge types, while providing users with highly efficient and robust data structures: e.g. AdjacencyView. Here are a few examples of usage in downstream packages. These explicit implementations of causal graphs ideally should be **lightweight** and extend the networkx-API layer to provide more nuanced functionality for causality users.
 
-## Examples of Causality-Specific Graph Classes
+## Examples of Causality-Specific Graph Classes (Not to be added to networkx at the moment)
 
 Although all graph classes **could** be represented using just a `MixedEdgeGraph` instantiation, it is not desirable. For one, having a subclass implementation of common causal graphs would enable i) error checking of edge operations and graph initialization, ii) light-weight convenience API for common causal-graph operations (i.e. access to specific types of edges and causality-specific notions such as "c-components"), and iii) provide additional causality-specific graph operations (i.e. do-operation).
 
@@ -160,9 +160,6 @@ Note this is similar to other path algorithms, where networkx provides a functio
 Similar to [bipartite in networkx](https://networkx.org/documentation/stable/reference/algorithms/bipartite.html), we could also have common basic functions to help causality-focused users:
 
 ```Python
-def to_dot(graph):
-    # convert graph to DOT language
-
 def compute_v_structures(graph):
     # iterate to compute all v-structures i.e. A -> B <- C in a graph
 
