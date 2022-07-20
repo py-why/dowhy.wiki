@@ -169,7 +169,24 @@ def compute_minimal_separating_set(graph, x, y):
 ...
 ```
 
-## Discussion Page
+# Networkx Considerations
+
+With the addition of a new graph class, existing algorithms inside networkx should be modified to either i) raise an error if it doesn't support mixedEdgeGraphs, or ii) work with mixed edge graphs or iii) some documentation for how to work it with the existing codebase.
+
+## Errors
+
+TBD
+
+## Refactoring Needed
+
+TBD
+
+## Documentation
+
+- topological_sort: document that you can run it using `topological_sort(mixed_graph.get_edge_graph('directed'))`.
+- is_directed_acyclic_graph: document that you can run it using `is_directed_acyclic_graph(mixed_graph.get_edge_graph('directed'))`.
+
+# Discussion Page
 
 See here for discussions on the proposal outlined here: https://github.com/py-why/dowhy/discussions/525
 
