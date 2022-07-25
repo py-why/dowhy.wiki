@@ -173,6 +173,9 @@ def compute_minimal_separating_set(graph, x, y):
 
 With the addition of a new graph class, existing algorithms inside networkx should be modified to either i) raise an error if it doesn't support mixedEdgeGraphs, or ii) work with mixed edge graphs or iii) some documentation for how to work it with the existing codebase.
 
+Update as of 07-25-22: I am inclined to say that the documentation for `MixedEdgeGraph` should state that any algorithm within https://networkx.org/documentation/stable/reference/algorithms/approximation.html#module-networkx.algorithms is not guaranteed to work with `MixedEdgeGraph` unless specified. Perhaps @dshultz from networkx can comment on this. By making this cutoff of what "will" work with `MixedEdgeGraph`, we guarantee that users do not accidentally run something that doesn't work. Then we can slowly PR algorithms that make sense to add `MixedEdgeGraph` functionality.
+
+
 ## Errors
 
 TBD
