@@ -177,6 +177,14 @@ TBD
 - topological_sort: document that you can run it using `topological_sort(mixed_graph.get_edge_graph('directed'))`.
 - is_directed_acyclic_graph: document that you can run it using `is_directed_acyclic_graph(mixed_graph.get_edge_graph('directed'))`.
 
+## What belongs in networkx vs pywhy?
+
+Fundamental graphical algorithms, such as m-separation should go into networkx. These can possibly have generic usage for researchers who use mixed-edge graphs that are not necessarily "causal". Keeping in line with the fact that networkx provides generic path-algorithms for graphs, we believe that the `causal` submodule can house many of the fundamental causal graph traversal algorithms. These include fundamental path algorithms for mixed-edge graphs, such as discriminating paths, possibly d-separating paths, uncovered potentially directed paths, potentially directed paths, etc. 
+
+This will need discussion with networkx. The exact separation of what goes where should be discussed.
+
+PyWhy on the other hand would house more nuanced causal operations, that align more with causal-inference semantics. For example, structure learning. 
+
 # Discussion Page
 
 See here for discussions on the proposal outlined here: https://github.com/py-why/dowhy/discussions/525
