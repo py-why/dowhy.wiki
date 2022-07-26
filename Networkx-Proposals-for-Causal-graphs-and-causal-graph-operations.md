@@ -155,19 +155,7 @@ def has_discriminating_path(G, u, v, w):
 
 Note this is similar to other path algorithms, where networkx provides a function to i) enumerate all paths of a certain type, ii) check if there is a path, iii) check if a path exhibits certain properties. (e.g. https://networkx.org/documentation/stable/reference/algorithms/shortest_paths.html)
 
-## Other Basic Causal Functions
-
-Similar to [bipartite in networkx](https://networkx.org/documentation/stable/reference/algorithms/bipartite.html), we could also have common basic functions to help causality-focused users:
-
-```Python
-def compute_v_structures(graph):
-    # iterate to compute all v-structures i.e. A -> B <- C in a graph
-
-def compute_minimal_separating_set(graph, x, y):
-    # compute minimal d/m-separating set between x and y in the graph
-
-...
-```
+Similar to [bipartite in networkx](https://networkx.org/documentation/stable/reference/algorithms/bipartite.html), we could have common basic functions to help causality-focused users:
 
 # Networkx Considerations
 
