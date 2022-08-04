@@ -1,6 +1,6 @@
-This is a running document.  We will be updating the API as we write issues and start writing code.  Please add your suggestions and comments on the discussion page.
+Global causal discovery refers to learning causal structure between a set of variables observed in data. Global causal discovery now lives in the [dodiscover](https://github.com/py-why/dodiscover) repo.
 
-Global causal discovery refers to learning causal structure between a set of variables observed in data. 
+This is a running document.  We will be updating the API as we write issues and start writing code.  Please add your suggestions and comments on the [discussion](https://github.com/py-why/dowhy/discussions/518) page.
 
 # Bias towards "context" over data
 
