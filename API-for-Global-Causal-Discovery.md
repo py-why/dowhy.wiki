@@ -1,3 +1,5 @@
+This is a running document.  We will be updating the API as we write issues and start writing code.  Please add your suggestions and comments on the discussion page.
+
 Global causal discovery refers to learning causal structure between a set of variables observed in data. 
 
 # Bias towards "context" over data
