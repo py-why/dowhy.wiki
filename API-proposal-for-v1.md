@@ -87,7 +87,7 @@ dowhy.refute_estimate(estimate, estimand, data, causal_graph,
 
 ## API for new tasks: Causal Prediction
 
-See [Link](../wiki/API-Proposal-for-Causal-Prediction-(and-optionally-representation-learning))
+See [API Proposal for Causal Prediction](../wiki/API-Proposal-for-Causal-Prediction-(and-optionally-representation-learning))
 
 
 ## API for new tasks: Attribution
