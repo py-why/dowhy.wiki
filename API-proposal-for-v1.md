@@ -86,9 +86,6 @@ dowhy.refute_estimate(estimate, estimand, data, causal_graph,
 ```
 
 ## API for new tasks: Causal Prediction
-Here we describe how the same four steps---modeling, identification, estimation and refutation---can be useful for the causal prediction task. For learning the predictor, DoWhy will support multiple causal representation learning algorithms. Below we show an example code with Invariant Risk Minimization (Arjovsky et al., 2019).
- 
-### Prediction API
 
 See [Link](../wiki/API-Proposal-for-Causal-Prediction-(and-optionally-representation-learning))
 
