@@ -4,7 +4,7 @@
 2. Roadmap for DoWhy library: [Link](../wiki/Roadmap)
 
 ## API Proposals
-1. API proposal for v1: [Link](../wiki/API-proposal-for-v1)
+1. Causal Effect Estimation API proposal for v1: [Link](../wiki/API-proposal-for-v1)
 2. Causal discovery API: [Link](../wiki/API-for-Global-Causal-Discovery)
 3. Graphs API
     * NetworkX API update: [Link](Networkx-Proposals-For-MixedEdgeGraph-Class-To-Enable-Causal-Graphs)
