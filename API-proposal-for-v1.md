@@ -236,8 +236,14 @@ panel_data = pd.read_csv('panel_data.csv')
 
 estimator = dowhy.SyntheticControlsEstimator(estimand))
 
-# the SyntheticControlsEstimator's fit method should validate non-graphical assumptions on the data.  E.g., that once units are treated, they remain treated.
+# The SyntheticControlsEstimator's fit method should validate non-graphical assumptions on the data.  E.g., that once units are treated, they remain treated.
 estimator.fit(paneldata)
+
+estimate = estimator.estimate_effect(action_value=..., control_value=...)
+                                     
+# IV. Refute the obtained estimate using multiple robustness checks.  
+dowhy.refute_estimate(estimate, estimand, paneldata, causal_graph,
+                      method_name="random_common_cause")
 
 ````
 
@@ -260,6 +266,12 @@ estimator = dowhy.SyntheticControlsEstimator(estimand))
 
 # the SyntheticControlsEstimator's fit method should validate non-graphical assumptions on the data.  E.g., that once units are treated, they remain treated.
 estimator.fit(paneldata)
+
+estimate = estimator.estimate_effect(action_value=..., control_value=...)
+                                     
+# IV. Refute the obtained estimate using multiple robustness checks.  
+dowhy.refute_estimate(estimate, estimand, paneldata, causal_graph,
+                      method_name="random_common_cause")
 
 ````
 ***
