@@ -155,7 +155,7 @@ If ```grouping_values``` is a collection of value-sets, then estimate_effect wil
 
 
 
-### Extensions to Support effect estimation over Panel Data, time series, etc.
+### Extensions to support effect estimation over panel data and time series.
 
 #### Model graph
 
