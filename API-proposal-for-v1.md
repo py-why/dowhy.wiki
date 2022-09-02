@@ -155,12 +155,128 @@ If ```grouping_values``` is a collection of value-sets, then estimate_effect wil
 
 
 
+### Extensions to Support effect estimation over Panel Data, time series, etc.
+
+#### Model graph
+
+````
+causal_graph = networkx.DiGraph(...)
+````
+
+When modeling panel data, our causal graph must include _indexed_ nodes.  Any node indexed in the causal graph must be indexed relative to a running variable.  I.e., nodes may not have absolute indices or be indexed by other features in the graph.  They may only be indexed by a running variable, plus or minus a constant.  E.g., if $t$ is a running variable, then $n_{t-k}$ may be a node in the graph, where $k$ is a constant.  
+
+There may be multiple running variables, e.g., to accomodate spatial and temporal data.  Note that graphs, of course, must still be DAGs, etc.
+
+Note: Zeroth implementations, while we are working out the details of DAG representations, may simply be "dummy" graphs that are tagged to support specific algorithms.  See discussion below on implementation notes.
+
+#### Identify effect
+
+Effect identification is not, in principle, changed.  However, identification algorithms must be modified to handle indexed nodes.  The simplest approach may be for dowhy to _unroll_ the graph $N$ times, and then add appropriate unobserved confounding at the last layer for correctness.
+
+#### Estimate effect
+
+Conceptually, the data behind a causal graph includes both unindexed data (i.e., constant data that is not indexed by any running variable); data indexed by some but not all running variables; and data that is indexed by all running variables.
+
+For example, consider a causal graph governed by 3 running variables $i,j,k$.  A constant feature $A$ will have $A=A_{i,j,j}$ for all values of $i,j,k$.  A feature indexed by a subset of running variables will have $A_{i} = A_{i,j,k}$ for all values of $j,k$.
+
+Estimate effect takes a dataframe that is either jagged, long-form, or sparse.
+
+
+* Long-form dataframe - a long-form dataframe creates a representation of multi-dimensional data that duplicates non-indexed or partially-indexed variables.  E.g., given a constant feature $A$ and a time index $t$, then $A_t$ will be set to the constant $A$ for all values of the index $t$.
+
+* Jagged dataframe
+
+* Sparse dataframe - Like a long-form dataframe, but all index values must be columns in the dataframe as well.  
+
+_Q: should be more explicit about the data type:  MultiIndex?_
+
+_Q: is a unit index just another running variable? maybe there's a reserved index i for the unit index. For backwards compatibility, we can assume that a causal graph that has no explicit running indices has a unit index of i under each causal graph.  that should give us consistency of representations._
+
+
+#### First implementation note
+
+For the experimental or 0th implementation, I expect that the we will not have support for analyzing arbitrary indexed causal graphs.  Rather, we will provide helper functions to create specific causal graphs for 2-3 key panel data analysis methods.  These helper functions will create easily recognizable indexed causal graphs, and all other indexed causal graphs will throw a not-yet-implemented error.
+
+The purpose of this is to keep the API consistent across effect estimation methods, and then to get the basic algorithms working.  Once we have the basic algorithms working, we can then iteratively improve the graphical and non-graphical representations of necessary assumptions in the causal model, and automation or generalization of identification strategies.
+
+I expect long-form dataframes to be the initial implementation of data representation for most algorithms.  Jagged and/or sparse data frames will not be supported or will be converted to long-form dataframes initially.
+
+I expect the following panel data algorithms will be supported initially:
+- EconML time series analyses (e.g., dynamic treatment analysis)
+- difference-in-difference
+- synthetic controls
+- synthetic difference-in-difference
+- sparse synthetic controls (SparseSC)
+
+We may add support unrolling of certain time series data for analysis via non-panel analysis methods.
+
+We've also received requests for survival analysis methods over panel data.
+
+### Panel data Examples
+
+In the below examples, I assume the addition of a helper function to create the initial causal graph consistent with the selected estimator.
+
+#### Synthetic Controls
+
+````
+# The SyntheticControlsGraph helper function creates a causal graph representation that captures the assumptions necessary for running a synthetic control analysis.
+# (note: non-graphical assumptions should also included explicitly.  first implementation might capture with a simple tag on the causal graph while we 
+# develop a more sophisticated approach to capturing non-graphical assumptions)
+causalgraph = dowhy.panelanalysis.SyntheticControlsGraph(features = ['A','B','C'],
+                                            outcomes = ['Y'],
+                                            treatment_status = 'T',
+                                            running_index = 't')
+
+estimand = dowhy.identify_effect(causalgraph,
+                                 action_node = ['T'],
+                                 outcome_node = ['Y'],
+
+# load panel data (long-form dataframe)
+panel_data = pd.read_csv('panel_data.csv')
+
+estimator = dowhy.SyntheticControlsEstimator(estimand))
+
+# the SyntheticControlsEstimator's fit method should validate non-graphical assumptions on the data.  E.g., that once units are treated, they remain treated.
+estimator.fit(paneldata)
+
+````
+
+#### Difference-in-Difference
+
+````
+# The Difference-in-Differences Graph helper function creates a causal graph representation that captures the assumptions necessary for running a diff-in-diff analysis.
+causalgraph = dowhy.panelanalysis.DiffInDiffGraph(outcomes = ['Y'],
+                                            treatment_status = 'T',
+                                            running_index = 't')
+
+estimand = dowhy.identify_effect(causalgraph,
+                                 action_node = ['T'],
+                                 outcome_node = ['Y'],
+
+# load panel data (long-form dataframe)
+panel_data = pd.read_csv('panel_data.csv')
+
+estimator = dowhy.SyntheticControlsEstimator(estimand))
+
+# the SyntheticControlsEstimator's fit method should validate non-graphical assumptions on the data.  E.g., that once units are treated, they remain treated.
+estimator.fit(paneldata)
+
+````
+***
+
 ## API for new tasks: Causal Prediction
+
+***
 
 See [API Proposal for Causal Prediction](../wiki/API-Proposal-for-Causal-Prediction-(and-optionally-representation-learning))
 
 
+***
+
 ## API for new tasks: Attribution
+
+***
+
 Our current plans include GCM-based attribution. Looking for suggestions on non-GCM based methods for causal attribution.
 
 ### GCM-based API
@@ -174,7 +290,11 @@ intervention_samples = dowhy.intervene(scm, target_node="X", intervention_func)
 change_attributions = dowhy.distribution_change(scm, data, new_data)
 ```
 
+***
+
 ## API for new tasks: Counterfactual Estimation
+
+***
 
 Counterfactuals do require access to a fitted GCM. 
 ### GCM-based API
