@@ -241,7 +241,7 @@ estimator.fit(paneldata)
 
 estimate = estimator.estimate_effect(action_value=..., control_value=...)
                                      
-# IV. Refute the obtained estimate using multiple robustness checks.  
+# Refute the obtained estimate using multiple robustness checks.  
 dowhy.refute_estimate(estimate, estimand, paneldata, causal_graph,
                       method_name="random_common_cause")
 
@@ -269,7 +269,7 @@ estimator.fit(paneldata)
 
 estimate = estimator.estimate_effect(action_value=..., control_value=...)
                                      
-# IV. Refute the obtained estimate using multiple robustness checks.  
+# Refute the obtained estimate using multiple robustness checks.  
 dowhy.refute_estimate(estimate, estimand, paneldata, causal_graph,
                       method_name="random_common_cause")
 
