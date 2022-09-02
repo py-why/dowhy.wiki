@@ -181,7 +181,6 @@ For example, consider a causal graph governed by 3 running variables $i,j,k$.  A
 
 Estimate effect takes a dataframe that is either jagged, long-form, or sparse.
 
-
 * Long-form dataframe - a long-form dataframe creates a representation of multi-dimensional data that duplicates non-indexed or partially-indexed variables.  E.g., given a constant feature $A$ and a time index $t$, then $A_t$ will be set to the constant $A$ for all values of the index $t$.
 
 * Jagged dataframe
@@ -192,6 +191,7 @@ _Q: should be more explicit about the data type:  MultiIndex?_
 
 _Q: is a unit index just another running variable? maybe there's a reserved index i for the unit index. For backwards compatibility, we can assume that a causal graph that has no explicit running indices has a unit index of i under each causal graph.  that should give us consistency of representations._
 
+Panel data estimation methods that return only LATE estimates (e.g., regression discontinuities) will return results that are marked with the subgroup for which the estimate is valid like CATE estimation proposed above.
 
 #### First implementation note
 
