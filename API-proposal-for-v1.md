@@ -98,7 +98,7 @@ estimand = dowhy.identify_effect(
     outcome_node, 
     grouping_nodes=null,     # for heterogeneous treatment effect or interaction analysis
                         # (i.e., pseudo-effect modifier or effect modifier)
-    grouping_analysis=[none,correlational,causal]) # default is none
+    grouping_analysis=[none,fixed,causal]) # default is none  --- EMK: changed "correlational" to "fixed" following PSantana's feedback
 ```
 #### How does identify_effect change to support CATE?
 
@@ -114,7 +114,7 @@ If ```grouping_nodes``` is ```"*"``` then:
 If ```grouping_analysis``` is null or none, then identify_effect works as existing.  
 1. ```grouping_nodes``` must be null as well.
 
-If ```grouping_analysis``` is correlational, then we are analyzing $P(Y|do(action\_{node}),grouping\_{nodes})$:
+If ```grouping_analysis``` is 'fixed', then we are analyzing $P(Y|do(action\_{node}),grouping\_{nodes})$:
 1. identification happens as existing.
 2. grouping_nodes are tested for being ancestors of the outcome and action nodes
 > * throw error if they are descendants of outcome
