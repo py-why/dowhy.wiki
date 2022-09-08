@@ -39,6 +39,7 @@ causal_graph = networkx.DiGraph(...)
 validate = dowhy.refute_graph(causal_graph, data)
 
 # II. Identify causal effect and return target estimands. This should be an easy refactor on top of the current causalmodel.identify_effect()
+# Note that it can accept an Iterable contains multiple action nodes too.
 estimand = dowhy.identify_effect(causal_graph
                                  action_node="X", # we use "action" because it is a more general term  
                                  outcome_node="Y",
@@ -54,9 +55,13 @@ estimator = dowhy.LinearRegressionEstimator(estimand)
 estimator.fit(data)
 
 # IIIb. Estimate the target estimand using a statistical method.
-estimate = estimator.estimate_effect(action_value=..., control_value=...)
-# IIIb. Alternative. 
-estimate = estimator.do(value=...) - estimator.do(value=...)
+estimate = estimator.effect(action_value=..., control_value=...)
+# IIIb. GCM Alternative. Note that we can also use GCM model to estimate the target estimand.
+scm = dowhy.fit_scm(causal_graph, data, estimand=estimand) # the estimand variable helps to determine the nodes to estimate. For example, there is no need to estimate nodes downstream from Y outcome
+# do operation produces interventional samples
+Y1 = dowhy.do(scm, estimand, input_values=[1])
+Y0 = dowhy.do(scm, estimand, input_values=[0])
+estimate = np.mean(Y1) – np.mean(Y0)
                                      
 # IV. Refute the obtained estimate using multiple robustness checks. the below call automatically chooses the refutation tests applicable.   
 dowhy.refute_estimate(estimate, estimand, data)
@@ -70,34 +75,30 @@ dowhy.AddUnobservedCommonCause(estimate, estimand, data, ...).refute_estimate()
 
 ```
 
-### GCM-based API
+### GCM-based Alternative: Fitting the graph and then answering multiple causal questions 
 
 ```Python
 # I. Create a networkx DiGraph as causal graph
 causal_graph = networkx.DiGraph(...)
 
+# II-pre. (optional) Assign causal models to nodes
+dowhy.set_causal_model(causal_graph, "X", MyConditionalStochasticModel())
 
-# II. Identify causal effect and return target estimands
+# II. Auto-assign causal models to nodes and fit them to the data
+scm = dowhy.fit_scm(causal_graph, data)
+
+# III. Loop over different pairs of action_nodes and outcome_nodes to identify, estimate and refute causal effects
 estimand = dowhy.identify_effect(causal_graph
                                  action_node=["X1", “X2”], 
                                  outcome_node="Y",
                                  observed_nodes=...)
-
-# III-pre. (optional) Assign causal models to nodes
-dowhy.set_causal_model(causal_graph, "X", MyConditionalStochasticModel())
-
-# IIIa. Auto-assign causal models to nodes and fit them to the data
-scm = dowhy.fit_scm(causal_graph, data)
-
-# IIIb. Estimate effect 
-# do operation produces interventional samples
 Y1 = dowhy.do(scm, estimand, input_values=[1])
-Y0 = dowhy.do(scm, estimand, input_values=[1])
+Y0 = dowhy.do(scm, estimand, input_values=[0])
 estimate = np.mean(Y1) – np.mean(Y0)
 
-# IV. Refute estimate (same as before)
-dowhy.refute_estimate(estimate, estimand, data, causal_graph,
-                      method_name="random_common_cause")
+# Refute estimate (same as before)
+dowhy.refute_estimate(estimate, estimand, data,
+                      method=RandomCommonCause(..))
 
 ```
 
