@@ -17,29 +17,39 @@ refute = m.refute_estimate(identified_estimand, estimate,
 
 However, different tasks may need to use the `CausalModel` differently. Further, object-oriented methods do not explicitly mention all the inputs required (e.g., the identification method does not require access to data). 
 
-To make the function arguments explicit and avoid book-keeping inside the CausalModel class for different tasks, we propose switching to a functional approach. The idea is that the same end-user code will work in the new API, often just by replacing `CausalModel.method` with `dowhy.method([data,graph])` where one of the two parameters may be optional.
+To make the function arguments explicit and avoid book-keeping inside the CausalModel class for different tasks, we propose switching to a functional approach. The idea is that the same end-user code will work in the new API, often just by replacing `CausalModel.method` with `dowhy.method([data,graph])` where one of the two parameters may be optional. Note that individual identifiers, estimators, and refuters still remain as classes. It is only the user-facing functions that are being changed to a functional API. 
 
+In addition, we would like to enable MyPy types for the DoWhy API.
+
+So there are two goals: 1) move to a functional API; 2) add mypy types in the API. 
+ 
 ## New API proposal for effect estimation
 
 ### Effect inference API
 ```Python
 # Ia. Create a networkx DiGraph as causal graph
-# This can be later expanded to support ADMGs or other mixed graphs
-# But the assumption is that the object will be a networkx Graph object or at least follows the basic graph interface that we define below.
+# This can be later expanded to support ADMGs or other mixed graphs. To support this flexibility, we should use a Protocol class in Python. We can use the DirectedGraph class in https://github.com/py-why/dowhy/blob/main/dowhy/gcm/graph.py.
+
 causal_graph = networkx.DiGraph(...)
 # Ia. [Alternative] uses causal discovery
 # user can edit the graph after visualizing it, using standard networkx operations
 ...
-# Ib. The user can validate whether the constraints from the graph are satisfied by data
+# Ib. The user can validate whether the constraints from the graph are satisfied by data.
+# This functionality is currently in https://github.com/py-why/dowhy/blob/main/dowhy/causal_refuters/graph_refuter.py. We need to write a refute_graph function that wraps around that class.
 validate = dowhy.refute_graph(causal_graph, data)
 
-# II. Identify causal effect and return target estimands
+# II. Identify causal effect and return target estimands. This should be an easy refactor on top of the current causalmodel.identify_effect()
 estimand = dowhy.identify_effect(causal_graph
-                                 action_node="X", 
+                                 action_node="X", # we use "action" because it is a more general term  
                                  outcome_node="Y",
                                  observed_nodes=...)
-# IIIa. Fit estimand
-# Directly calling the causal estimator class
+# III. Fit and estimate the target estimand
+# estimate = dowhy.estimate_effect(data, estimand, action_value=..., control_value=...) # method is an optional parameter here (default is "auto", meaning that we choose the best estimator based on the estimand. Internally, for a given estimation method EstMethod, this will initialize the class constructor, fit the model and return the estimates: EstMethod(estimand).fit(data).estimate_effect(action_value=..., control_value=...). 
+
+# If the user knows the method, they can provide. Note that the method_params are now explicitly provided by user in the LinearRegressionEstimator constructor.
+estimate = dowhy.estimate_effect(data, estimand, method=dowhy.LinearRegressionEstimator(, ..), action_value=..., control_value=...)
+
+# Or, directly calling the causal estimator class (for advanced users)
 estimator = dowhy.LinearRegressionEstimator(estimand)
 estimator.fit(data)
 
@@ -48,9 +58,15 @@ estimate = estimator.estimate_effect(action_value=..., control_value=...)
 # IIIb. Alternative. 
 estimate = estimator.do(value=...) - estimator.do(value=...)
                                      
-# IV. Refute the obtained estimate using multiple robustness checks.  
-dowhy.refute_estimate(estimate, estimand, data, causal_graph,
-                      method_name="random_common_cause")
+# IV. Refute the obtained estimate using multiple robustness checks. the below call automatically chooses the refutation tests applicable.   
+dowhy.refute_estimate(estimate, estimand, data)
+
+# or user can specify the refutation test. Note that the method_params now go inside the constructor for AddRandomCommonCause
+# Also the method argument is a list because typically people want to run multiple refutation tests.
+dowhy.refute_estimate(estimate, estimand, data, method=[dowhy.AddUnobservedCommonCause(..)])
+
+# Alternatively, people can call the refuter directly. 
+dowhy.AddUnobservedCommonCause(estimate, estimand, data, ...).refute_estimate()
 
 ```
 
