@@ -106,45 +106,37 @@ dowhy.refute_estimate(estimate, estimand, data,
 
 #### Identify Effect
 
-We add an extra 2 arguments to identify effect for CATE estimation.
+We add an extra arguments to identify effect for CATE estimation.
 
 ```
 estimand = dowhy.identify_effect(
     causal_graph, 
     action_node, 
     outcome_node, 
-    grouping_nodes=null,     # for heterogeneous treatment effect or interaction analysis
-                        # (i.e., pseudo-effect modifier or effect modifier)
-    grouping_analysis=[none,fixed,causal]) # default is none  --- EMK: changed "correlational" to "fixed" following PSantana's feedback
+    conditioning_node=null     # for heterogeneous treatment effect or interaction analysis; supports array of nodes
+                               # (i.e., pseudo-effect modifier or effect modifier)
 ```
 #### How does identify_effect change to support CATE?
 
-If ```grouping_nodes``` is null, then ```grouping_analysis``` must be null as well.
+If ```conditioning_node``` is null, then there is no CATE estimation
 
-If ```grouping_nodes``` is non-null, then ```grouping_analysis``` must not be null or none.
+If ```conditioning_node``` is non-null, then we are analyzing $P(Y|do(action\_{node}),conditioning\_{node})$:
 
-If ```grouping_nodes``` is ```"*"``` then:
-1. ```grouping_nodes``` will be determined by (a) the potential effect modifiers as determined by the causal graph; and (b) the effect inference algorithm.
+If ```conditioning_node``` is ```"*"``` then:
+1. ```conditioning_node``` will be determined by (a) the potential effect modifiers as determined by the causal graph; and (b) the effect inference algorithm.
 
-```grouping_analysis``` is intended to capture whether or not we are doing a heterogeneous effect analysis and, if so, whether we are doing a correlational analysis (i.e., a heterogeneous effect analysis where effect modifiers are treated as correlational definitions of subgroups) or a causal analysis of interactions between the main treatment and the effect modifiers.
+Note:
 
-If ```grouping_analysis``` is null or none, then identify_effect works as existing.  
-1. ```grouping_nodes``` must be null as well.
-
-If ```grouping_analysis``` is 'fixed', then we are analyzing $P(Y|do(action\_{node}),grouping\_{nodes})$:
 1. identification happens as existing.
-2. grouping_nodes are tested for being ancestors of the outcome and action nodes
+2. nodes in conditioning_node are tested for being ancestors of the outcome and action nodes
 > * throw error if they are descendants of outcome
 >        * warn if they are ancestors of action nodes and d-separated from outcome by action nodes
 >        * warn if they are descendants of action nodes but not descendants of any other nodes
 >        * While the warnings above are valid questions to ask, unless the causal graph is missing an edge or node, there should little heterogeneity in this case (?)
-3. Question? should a warning be thrown if the system is assumed to be additive?
 
-If ```group_analysis``` is causal, then we are analyzing $P(Y|do(action\_{node}),do(grouping\_{nodes}))$:
-1. this is more complicated.  we have to figure out appropriate control groups, etc.  At a minimum, there's a lot of checks to do on the grouping_nodes, similar to above.
-2. initial "implementation" will be to throw an error. 
-3. Q: an alternative to this API would be to add multiple action nodes for causal interaction analysis, and leave grouping only for correlational analyses
+3. If we ever add an ability to assume that the interactions are additive, then we should consider throwing a warning when running a CATE estimation
 
+Note: if the intention is to run a causal interaction analysis---where our intention is to analyze $P(Y|do(action\_{node}),do(conditioning\_{node}))$---then the user should run a multiple-treatment analysis and add those nodes to the ```action_node``` parameter instead of the ```conditioning_node``` parameter.
 
 
 #### Estimate Effect
@@ -156,19 +148,19 @@ estimator.fit(data)
 estimate = estimator.estimate_effect( 
                 action_value = ..., 
                 control_value = ...,
-                grouping_values = ...)
+                conditioning_value = ...)
 ```
 ##### How does estimate_effect change to support CATE?
 
-If the ```grouping_values``` is null, then the estimand's group_analysis must have been none.
+If the ```conditioning_value``` is null, then the estimand's conditioning_node must have been null as well.
 
-If the ```grouping_values``` is non-null, then the estimand's group_analysis must have been set to correlational or causal.
+If the ```conditioning_value``` is non-null, then the estimand's conditioning_node must have been non-null as well.
 
-If ```grouping_values``` is ```*``` then the estimation algorithm will return heterogeneous treatment effects over algorithmically-determined groups.
+If ```conditioning_value``` is ```*``` then the estimation algorithm will return heterogeneous treatment effects over algorithmically-determined groups.  Some estimation methods might not support this.
 
-If ```grouping_values``` is a single set of values, then estimate_effect will return the treatment effect over the specified group.  This set of values must have the dimensionality of ```grouping_{nodes}``` as specified in the identify_effect function.  If any value is given as ```*``` then the estimation  algorithm will return heterogeneous treatment effects over algorithmically determined subgroups.  If any value is given as a ```all``` then the estimation algorithm will return a heterogeneous treatment effect averaged over all values of that feature.  The returned estimate object includes a field identifying the subgroup.  If any value is a ```*```, then the returned value will be an array of estimates (since the algorithm may split the given value into algorithmically determined subgroups)
+If ```conditioning_value``` is a single set of values, then estimate_effect will return the treatment effect over the specified group.  This set of values must have the dimensionality of ```conditioning_{nodes}``` as specified in the identify_effect function.  If any value is given as ```*``` then the estimation  algorithm will return heterogeneous treatment effects over algorithmically determined subgroups.  If any value is given as a ```all``` then the estimation algorithm will return a heterogeneous treatment effect averaged over all values of that feature.  The returned estimate object includes a field identifying the subgroup.  If any value is a ```*```, then the returned value will be an array of estimates (since the algorithm may split the given value into algorithmically determined subgroups)
 
-If ```grouping_values``` is a collection of value-sets, then estimate_effect will return treatment effect over each of the given groups, as described above.  The returned estimate object is an array of estimates, each including a field identifying the subgroup.  The returned array may not include elements for every requested group, and may include elements for groups that were not requested.
+If ```conditioning_values``` is a collection of value-sets, then estimate_effect will return treatment effect over each of the given groups, as described above.  The returned estimate object is an array of estimates, each including a field identifying the subgroup.  The returned array may not include elements for every requested group, and may include elements for groups that were not requested.
 
 
 
